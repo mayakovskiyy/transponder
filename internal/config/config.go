@@ -393,7 +393,7 @@ func checkConcurrency(r Route) error {
 		return fmt.Errorf("config: route %q: queue_timeout must be 0s or more", r.Match)
 	}
 	if r.MaxQueued < 0 {
-		return fmt.Errorf("config: route %q, max_queued must be 0 or more", r.Match)
+		return fmt.Errorf("config: route %q: max_queued must be 0 or more", r.Match)
 	}
 	return nil
 }
