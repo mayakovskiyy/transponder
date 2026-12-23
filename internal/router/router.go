@@ -148,6 +148,9 @@ type Router struct {
 	slotStore SlotStore
 	// newTicker, set only by a test, replaces the clock a call queued on slotStore polls by.
 	newTicker func(d time.Duration) (<-chan time.Time, func())
+
+	// queued counts calls waiting on this replica for each route.
+	queued []atomic.Int64
 }
 
 type cooldownSettings struct {
@@ -165,6 +168,7 @@ func New(routes []Route) *Router {
 	r := &Router{
 		routes: make([]Route, len(routes)), globs: make([]*regexp.Regexp, len(routes)),
 		wild: make([]bool, len(routes)), pooled: make([]bool, len(routes)),
+		queued: make([]atomic.Int64, len(routes)),
 		health: &healthTable{m: map[targetKey]*health{}}, intn: rand.IntN,
 		caps: map[targetKey]int{},
 	}
